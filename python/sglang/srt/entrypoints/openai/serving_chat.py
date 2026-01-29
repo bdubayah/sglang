@@ -402,13 +402,13 @@ class OpenAIServingChat(OpenAIServingBase):
                     request.tool_choice
                 )
             # Handle JSON schema constraint directly for required or named tool choice
-            if request.tool_choice == "required" or isinstance(
-                request.tool_choice, ToolChoice
-            ):
-                json_schema = get_json_schema_constraint(
-                    request.tools, request.tool_choice
-                )
-                tool_call_constraint = ("json_schema", json_schema)
+            # if request.tool_choice == "required" or isinstance(
+            #     request.tool_choice, ToolChoice
+            # ):
+            #     json_schema = get_json_schema_constraint(
+            #         request.tools, request.tool_choice
+            #     )
+            #     tool_call_constraint = ("json_schema", json_schema)
 
         # Use chat template
         if self.template_manager.chat_template_name is None:
